@@ -1,0 +1,48 @@
+{
+  "name": "maison-fleur",
+  "version": "2.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Arrange 44 kinds of flowers in 3D, wrap your bouquet, and send it with a personal postcard in a wax-sealed envelope. Built with React, TypeScript, and Three.js.",
+  "homepage": "https://maison-fleur.ijin-compe-6171.chatgpt.site/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/renayy1/maison-fleur.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "offline": "vite build --mode offline --outDir offline",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node test/designs.mjs"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.2.0",
+    "@fontsource/cormorant-garamond": "^5.2.0",
+    "@fontsource/courier-prime": "^5.2.0",
+    "@fontsource/dancing-script": "^5.2.0",
+    "@fontsource/eb-garamond": "^5.2.0",
+    "@fontsource/pinyon-script": "^5.2.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@types/three": "^0.180.0",
+    "fflate": "^0.8.2",
+    "lucide-react": "^0.541.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.8.0",
+    "three": "^0.180.0",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.12",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.1",
+    "tailwindcss": "^4.1.12",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.2",
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}

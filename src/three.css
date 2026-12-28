@@ -1,0 +1,464 @@
+@media (min-width: 946px) {
+  .headrow nav {
+    gap: clamp(12px, 2vw, 36px);
+    margin-right: 0;
+  }
+}
+@media (min-width: 946px) and (max-width: 1099px) {
+  .headrow nav {
+    gap: 14px;
+    font-size: 15px;
+  }
+  .headrow .head-actions {
+    gap: 0;
+  }
+}
+.preparing,
+.flatSample {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  color: var(--red);
+}
+.flatSample svg {
+  max-height: 300px;
+}
+.model-frame {
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  isolation: isolate;
+}
+.model-frame .orbitArea {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  width: 100%;
+}
+.model-frame .orbitArea:active {
+  cursor: grabbing;
+}
+.orbitArea canvas {
+  display: block;
+  touch-action: none;
+}
+.model-frame .angleBar {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  gap: 2px;
+  padding: 3px;
+  background: #fffdfaeb;
+  border: 1px solid #e5c6c5;
+  border-radius: 26px;
+  box-shadow: 0 4px 16px #7926380c;
+  margin: 0 auto 13px;
+  max-width: calc(100% - 6px);
+  overflow: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+.model-frame .angleBar button {
+  padding: 0 11px;
+  color: var(--red);
+  font-size: 16px;
+  min-height: 36px;
+  min-width: 34px;
+  border-radius: 100px;
+}
+.model-frame .angleBar .icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+}
+.angleBar button:hover,
+.angleBar [aria-pressed='true'] {
+  background: var(--pink);
+}
+.angleBar select {
+  font-size: 15px;
+  padding: 4px 7px;
+  min-width: 124px;
+  width: 124px;
+  border-radius: 25px;
+  min-height: 36px;
+  border-color: #e1beb8;
+}
+.studio > .model-frame {
+  flex: 1;
+  overflow: hidden;
+}
+.studio > .model-frame .orbitArea {
+  container-type: size;
+}
+.model-frame .floating {
+  z-index: 4;
+}
+.model-frame .angleBar select {
+  padding-right: 18px;
+}
+.flatSample {
+  height: 100%;
+  align-content: center;
+  text-align: center;
+  padding: 32px;
+}
+.flatSample svg {
+  height: 280px;
+  width: 100%;
+}
+.flatSample p {
+  font-size: 16px;
+  margin: 16px auto;
+}
+.halo {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 1.5px dashed #a53650;
+  box-shadow: 0 0 0 0.7px #fff;
+  transform: translate(-50%, -50%);
+}
+.axis {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: var(--silk);
+  color: var(--red);
+  width: 28px;
+  height: 28px;
+  pointer-events: auto;
+  touch-action: none;
+  border: 1px solid var(--rose);
+  border-radius: 50%;
+  font: 600 15px var(--hd);
+  cursor: ew-resize;
+  box-shadow: 0 2px 6px #651f3226;
+}
+.axis0 {
+  left: -14px;
+  top: calc(50% - 14px);
+}
+.axis1 {
+  right: -14px;
+  top: calc(50% - 14px);
+}
+.axis2 {
+  top: -14px;
+  left: calc(50% - 14px);
+}
+.axis3 {
+  bottom: -14px;
+  left: calc(50% - 14px);
+}
+.axis .lucide {
+  width: 15px;
+}
+.firstFlower {
+  position: absolute;
+  top: 41%;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  color: #81545a;
+}
+.firstFlower h3 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+.opened > .model-frame {
+  width: 46%;
+  aspect-ratio: 4/5;
+  height: auto;
+  box-shadow: var(--shadow);
+}
+.sealModel {
+  aspect-ratio: 4/5;
+  width: 100%;
+  pointer-events: none;
+}
+.sealModel .model-frame {
+  background: transparent !important;
+}
+.salon {
+  background:
+    linear-gradient(#fff8f3d9, #fbf6f0f5),
+    repeating-linear-gradient(90deg, #f7dfdc 0 23px, #fff4ec 23px 46px);
+  padding: 26px 4% 45px;
+}
+.salonTitle {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.salonTitle h1 {
+  margin-top: 3px;
+}
+.showcase {
+  width: min(1140px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(368px, 1fr);
+  border-radius: 22px;
+  border: 1px solid #dfbbb5;
+  box-shadow: 0 16px 46px #7a1f2e0d;
+  overflow: hidden;
+  background: var(--silk);
+}
+.plinth {
+  position: relative;
+  min-height: 555px;
+  background: #fcf2e7;
+  border-right: 1px solid #dfbbb5;
+}
+.plinth:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #b9817959;
+  outline: 1px solid #c88d843d;
+  outline-offset: 4px;
+  border-radius: 11px;
+}
+.plinth .model-frame {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(ellipse at center 38%, #fffdf778 20%, #ca826c21 100%);
+  padding: 30px 10px 14px;
+}
+.plate {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  top: 24px;
+  left: 31px;
+  right: 31px;
+  pointer-events: none;
+  color: #904051;
+  font-size: 16px;
+}
+.plate span:first-child {
+  font: 26px var(--script);
+}
+.swatchbook {
+  padding: 34px clamp(22px, 3vw, 48px);
+  align-self: center;
+}
+.specnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 24px;
+  border-bottom: 1px dashed var(--border);
+  margin-bottom: 10px;
+}
+.specnav .icon {
+  border: 1px solid var(--border);
+}
+.specnav p {
+  font-style: italic;
+  font-size: 19px;
+  margin-top: 6px;
+  color: #785259;
+}
+.pickers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.pickers > * {
+  min-width: 0;
+}
+.silkColors {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 10px;
+  align-items: center;
+  gap: 20px;
+  color: var(--red);
+  margin: 12px 0 20px;
+}
+.silkColors label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.silkColors span {
+  height: 32px;
+  width: 32px;
+  display: block;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  outline: 1px solid #b888804d;
+  outline-offset: 2px;
+}
+.silkColors span:focus-within {
+  outline: 2px solid var(--red);
+}
+.silkColors input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.lightShelf {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 18px 0 23px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border);
+}
+.lightShelf button {
+  font-size: 14px;
+  border-radius: 14px;
+  padding: 10px 2px;
+  color: var(--red);
+}
+.lightShelf svg {
+  margin: 0 auto 5px;
+}
+.lightShelf button:hover,
+.lightShelf [aria-pressed='true'] {
+  background: #f9e2e0;
+}
+.swatchbook > .btn {
+  width: 100%;
+  min-height: 50px;
+}
+.turnNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #805157;
+  text-align: center;
+  font-size: 16px;
+  margin: 20px auto 0;
+}
+@media (max-width: 850px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr) 344px;
+  }
+  .salon {
+    padding-inline: 2%;
+  }
+  .swatchbook {
+    padding: 25px 15px;
+  }
+  .silkColors {
+    gap: 11px;
+  }
+  .specnav h2 {
+    font-size: 30px;
+  }
+  .lightShelf button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 767px) {
+  .opened > .model-frame {
+    width: min(100%, 390px);
+  }
+  .sheet2 .model-frame {
+    display: none;
+  }
+  .model-frame .angleBar {
+    margin-bottom: 5px;
+    padding: 2px;
+    gap: 1px;
+  }
+  .model-frame .angleBar button {
+    font-size: 14px;
+    padding: 0 6px;
+    min-height: 32px;
+  }
+  .model-frame .angleBar .icon {
+    width: 31px;
+    min-width: 31px;
+    height: 32px;
+  }
+  .model-frame .angleBar select {
+    font-size: 14px;
+    min-height: 31px;
+    width: 111px;
+    min-width: 111px;
+    padding: 2px;
+  }
+  .firstFlower h3 {
+    font-size: 25px;
+  }
+  .firstFlower p {
+    font-size: 15px;
+  }
+  .axis {
+    width: 27px;
+    height: 27px;
+  }
+  .showcase {
+    display: block;
+    border-radius: 16px;
+  }
+  .salon {
+    padding: 14px 3% 32px;
+  }
+  .salonTitle {
+    margin-bottom: 11px;
+  }
+  .salonTitle .ornament {
+    display: none;
+  }
+  .salonTitle h1 {
+    font-size: 32px;
+  }
+  .plinth {
+    min-height: 0;
+    height: clamp(330px, 47svh, 495px);
+    border: 0;
+    border-bottom: 1px solid #dfbbb5;
+  }
+  .plinth .model-frame {
+    padding-top: 18px;
+    padding-bottom: 19px;
+  }
+  .plate {
+    left: 24px;
+    right: 24px;
+    top: 19px;
+    font-size: 14px;
+  }
+  .plate span:first-child {
+    font-size: 20px;
+  }
+  .swatchbook {
+    padding: 19px 17px 24px;
+  }
+  .specnav {
+    padding-bottom: 13px;
+    margin-bottom: 0;
+  }
+  .specnav p {
+    margin-top: 0;
+    font-size: 17px;
+  }
+  .silkColors {
+    justify-content: space-evenly;
+  }
+  .turnNote {
+    font-size: 14px;
+    max-width: 315px;
+  }
+}
