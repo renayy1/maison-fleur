@@ -3,8 +3,8 @@
   "version": "2.0.0",
   "type": "module",
   "private": true,
-  "description": "Arrange 44 kinds of flowers in 3D, wrap your bouquet, and send it with a personal postcard in a wax-sealed envelope. Built with React, TypeScript, and Three.js.",
-  "homepage": "https://maison-fleur.ijin-compe-6171.chatgpt.site/",
+  "description": "Create a 3D bouquet from 44 kinds of flowers, wrap it, and send it with a personal postcard in a wax-sealed envelope. Built with React, TypeScript, and Three.js.",
+  "homepage": "https://maisonfleur.ijin-compe-6171.chatgpt.site/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/renayy1/maison-fleur.git"
