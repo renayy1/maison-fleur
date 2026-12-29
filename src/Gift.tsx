@@ -5,12 +5,23 @@ import { useState, useEffect, useMemo } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { useParams, Link } from 'react-router-dom'
 import { QRCodeSVG } from 'qrcode.react'
-import { Download, Link2, Share2, RotateCcw, Mail, Save, Play, ArrowLeftRight, Plus } from 'lucide-react'
+import {
+  Download,
+  Link2,
+  Share2,
+  RotateCcw,
+  Mail,
+  Save,
+  Play,
+  ArrowLeftRight,
+  Plus,
+} from 'lucide-react'
 import { type Design, decode, href, notify, use, fresh } from './model'
 import { Bouquet } from './Canvas'
 import { Envelope, Postcard, typeset, cardDims } from './Stationery'
 import { Field, Modal } from './UI'
 import { BowMark } from './Hero'
+import { useAccount, publish, openGift } from './cloud'
 import { fonts } from './copy'
 import cg from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?inline'
 import eb from '@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2?inline'
@@ -64,7 +75,13 @@ export async function download(d: Design, kind = 0, side = 0, transparent = fals
     if (kind !== 0) {
       const card = await raster(<Postcard d={d} side={side} plain />)
       const s = story ? Math.min(920 / w, 838 / h) : 3
-      ctx.drawImage(card, (canvas.width - w * s) / 2, story ? 1036 + (838 - h * s) / 2 : 0, w * s, h * s)
+      ctx.drawImage(
+        card,
+        (canvas.width - w * s) / 2,
+        story ? 1036 + (838 - h * s) / 2 : 0,
+        w * s,
+        h * s,
+      )
     }
     const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'))
     if (!blob) throw Error()
@@ -79,15 +96,46 @@ export async function download(d: Design, kind = 0, side = 0, transparent = fals
   }
 }
 export function Shares({ d }: { d: Design }) {
-  const url = useMemo(() => {
+  const { account } = useAccount()
+  const full = useMemo(() => {
     try {
       return href(d)
     } catch {
       return ''
     }
   }, [d])
+  return <GiftOptions key={account?.id ?? 'guest'} d={d} owner={account?.id} full={full} />
+}
+function GiftOptions({ d, full, owner }: { d: Design; full: string; owner?: string }) {
+  const [snapshot, setSnapshot] = useState<{ full: string; link: string } | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const shortened = snapshot && snapshot.full === full ? snapshot.link : ''
+  const url = shortened || full
   const local = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)
   const [manual, show] = useState(false)
+  async function shorten() {
+    if (
+      !owner ||
+      saving ||
+      !confirm(
+        'Create a short link? This stores a snapshot of your bouquet and note without photos. Anyone with the link can open it until you revoke it in My Bouquets.',
+      )
+    )
+      return
+    setSaving(true)
+    setFailed(false)
+    try {
+      const link = await publish(owner, d)
+      setSnapshot({ full, link })
+      show(false)
+      notify('Short link ready in My Bouquets')
+    } catch {
+      setFailed(true)
+    } finally {
+      setSaving(false)
+    }
+  }
   async function share(device: boolean) {
     if (d.p.photos.length && !confirm(en.photosStayOnThisDeviceAnd)) return
     try {
@@ -111,6 +159,29 @@ export function Shares({ d }: { d: Design }) {
         {en.anyoneWithThisLinkCanRead} {d.p.photos.length > 0 && en.photosAreExcludedFromLinks}
       </p>
       {local && <p className="hint">{en.localPreviewLinksWorkHereOnly}</p>}
+      {owner &&
+        full &&
+        (shortened ? (
+          <div className="short-gift">
+            <label className="field">
+              Short gift link
+              <input value={shortened} readOnly onFocus={(e) => e.target.select()} />
+            </label>
+            <button className="garden-text" onClick={() => setSnapshot(null)}>
+              Use regular link
+            </button>
+          </div>
+        ) : (
+          <button className="garden-text" disabled={saving} onClick={shorten}>
+            <Link2 />
+            {saving ? 'Creating…' : 'Create short link'}
+          </button>
+        ))}
+      {failed && (
+        <p role="alert" className="hint">
+          Couldn’t create a short link. You can still copy your regular link.
+        </p>
+      )}
       {url && url.length < 90000 ? (
         <>
           <button className="btn" onClick={() => share(false)}>
@@ -215,6 +286,59 @@ export function Unwrap({ d, preview = false }: { d: Design; preview?: boolean })
         </>
       )}
     </div>
+  )
+}
+export function ShortGift() {
+  const { code } = useParams()
+  const [result, update] = useState<Design | 'loading' | 'offline' | null>('loading')
+  const [attempt, retry] = useState(0)
+  useEffect(() => {
+    let current = true
+    openGift(code || '')
+      .then((d) => {
+        if (current) update(d)
+      })
+      .catch(() => {
+        if (current) update('offline')
+      })
+    return () => {
+      current = false
+    }
+  }, [code, attempt])
+  return (
+    <main className="recipient paper">
+      {result && typeof result === 'object' ? (
+        <Unwrap d={result} />
+      ) : (
+        <div className="empty" role="status">
+          <BowMark />
+          {result === 'loading' ? (
+            <h2>Finding your bouquet…</h2>
+          ) : result === 'offline' ? (
+            <>
+              <h2>We couldn’t reach your gift</h2>
+              <button
+                className="btn"
+                onClick={() => {
+                  update('loading')
+                  retry(attempt + 1)
+                }}
+              >
+                Try again
+              </button>
+            </>
+          ) : (
+            <>
+              <h2>This link is no longer available</h2>
+              <p>Ask the sender for a fresh link.</p>
+              <Link className="btn" to="/">
+                {en.visitMaisonFleur}
+              </Link>
+            </>
+          )}
+        </div>
+      )}
+    </main>
   )
 }
 export function Recipient() {

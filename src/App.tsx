@@ -3,7 +3,7 @@ import { en } from './copy'
 import { NavLink, Link, Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { Featured, Templates, Language, Guide, Saved, How } from './Pages'
-import { Recipient } from './Gift'
+import { Recipient, ShortGift } from './Gift'
 import { Modal, Icon } from './UI'
 import Builder, { Tour } from './Builder'
 import { use } from './model'
@@ -197,6 +197,7 @@ export default function App() {
         <Route path="/studio" element={<Studio />} />
         <Route path="/guide" element={<Guide />} />
         <Route path="/gift/:code?" element={<Recipient />} />
+        <Route path="/g/:code?" element={<ShortGift key={pathname} />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
       {!creating && (

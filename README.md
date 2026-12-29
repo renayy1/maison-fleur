@@ -43,13 +43,21 @@ WebGL 2 enables the 3D editor. Browsers without it use an illustrated SVG editor
 | Story PNG | A 1080 × 1920 portrait with the bouquet and the front of the postcard. |
 | GLB | A static 3D model of the bouquet and its packaging at the selected bloom stages. Use a viewer that supports `EXT_mesh_gpu_instancing` and per-instance colors. |
 
-**Anyone with a gift link can read the note.** The link contains a compressed copy of the design. Later edits to the draft leave previously sent gifts unchanged. Create shareable links on the [public site](https://maisonfleur3d.vercel.app/) so they open on other devices.
+**Anyone with a gift link can read the note.** Regular links contain a compressed copy of the design. Later edits to the draft leave previously sent gifts unchanged. Create shareable links on the [public site](https://maisonfleur3d.vercel.app/) so they open on other devices.
 
-**Photos stay on the device.** They appear in local previews and downloaded card images. Gift links and QR codes omit them. To share a photo, send the exported image. Drafts, favorites, recent colors, and saved bouquets live in the current browser’s local storage. Clearing site data removes those copies.
+**Photos stay on the device.** They appear in local previews and downloaded card images. Gift links, QR codes, and cloud copies omit them. To share a photo, send the exported image. Drafts, favorites, recent colors, and local bouquets live in the current browser’s storage. Clearing site data removes those copies.
+
+## My Bouquets and optional sync
+
+- **Keep going as a guest.** Create, save locally, export, and send a regular link without an account. To move a bouquet to another browser, choose **My Bouquets → Import a gift**, paste a link, preview it, and save an editable copy. The current draft stays intact.
+- **Save across devices.** When Google sign-in is configured, sign in under **My Bouquets**. Select **Save to cloud** for each local bouquet you want on other devices. Signing in alone uploads nothing. Choose **In the cloud** on the other device to edit a local draft. Save it locally and select **Update cloud copy** to publish your edits to your private collection.
+- **Make a revocable link.** While signed in, choose **Create short link** in Send or Share. Copy the new address or share its QR code. Manage these links in **My Bouquets → Gift links**. Revoking a short link stops future visits through that address. Previously downloaded copies and regular gift links remain usable.
+
+Signing out removes the cloud collection from view. Local copies, including drafts opened from the cloud, remain in that browser. See the [connection guide](docs/CONNECTIVITY.md) for setup and access rules.
 
 ## Run locally
 
-Use Node.js 22.12 or later in the 22.x line, or Node.js 24, with npm. The app runs entirely in the browser and requires no API keys or database.
+Use Node.js 22.12 or later in the 22.x line, or Node.js 24, with npm. Guest mode runs without a database or API keys.
 
 ```sh
 git clone https://github.com/renayy1/maison-fleur.git
@@ -62,7 +70,8 @@ Open the local address printed by Vite. Press Ctrl+C to stop the server.
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Check legacy gifts, camera validation, catalog and template round trips, and spacing for 40 stems. |
+| `npm test` | Check legacy gifts, camera validation, catalog and template round trips, stem spacing, and PostgreSQL access policies. |
+| `npm run test:browser` | Exercise guest import, an isolated sign-in callback, two-device cloud saves, and short-link revocation in Chrome. |
 | `npm run build` | Type-check the project and build the static site in `dist/`. |
 | `npm run preview` | Serve the production build locally after building. |
 | `npm run offline` | Bundle the app, fonts, and artwork into a standalone `offline/index.html`. |

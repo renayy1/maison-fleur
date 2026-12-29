@@ -18,6 +18,7 @@ import { Bouquet } from './Canvas'
 import { Thumb } from './Botany'
 import { Drawing, Ornament } from './Hero'
 import { Shares } from './Gift'
+import { Garden } from './Garden'
 import { Icon, Modal, Field, Find, Choice, removeSaved } from './UI'
 export function How() {
   return (
@@ -240,89 +241,99 @@ export function Saved() {
   }
   return (
     <Page name={en.myBouquets}>
-      {!saved.length ? (
-        <div className="empty">
-          <Drawing i={0} />
-          <h2>{en.yourVaseIsWaiting}</h2>
-          <Link className="btn" to="/create">
-            <Flower2 />
-            {en.createABouquet}
-          </Link>
-        </div>
-      ) : (
-        <div className="tiles">
-          {saved.map(({ d: b, date }) => (
-            <article key={b.id} className="tile">
-              <Bouquet d={b} />
-              <div>
-                <h3>{b.name}</h3>
-                <p>
-                  {new Date(date).toLocaleDateString('en', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric',
-                  })}
-                </p>
-                <div className="saved-actions">
-                  <button
-                    className="btn outline"
-                    onClick={() => {
-                      if (
-                        d !== b &&
-                        (d.items.length || d.p.msg) &&
-                        !confirm(en.openThisSavedDesignInPlace)
-                      )
-                        return
-                      start(b)
-                      navigate('/create')
-                    }}
-                  >
-                    {en.edit}
-                  </button>
-                  <Icon
-                    label={en.rename}
-                    onClick={() => {
-                      choose(b)
-                      rename(b.name)
-                      show(en.rename)
-                    }}
-                  >
-                    <Pencil />
-                  </Icon>
-                  <Icon
-                    label={en.duplicate}
-                    onClick={() =>
-                      write([
-                        { date: Date.now(), d: { ...b, id: uid(), name: b.name.slice(0, 54) + en.copy } },
-                        ...saved,
-                      ])
-                    }
-                  >
-                    <Copy />
-                  </Icon>
-                  <Icon
-                    label={en.share}
-                    onClick={() => {
-                      choose(b)
-                      show(en.share)
-                    }}
-                  >
-                    <Share2 />
-                  </Icon>
-                  <Icon
-                    label={en.delete}
-                    onClick={() => {
-                      if (confirm(en.deleteThisSavedBouquet)) removeSaved(b.id)
-                    }}
-                  >
-                    <Trash2 />
-                  </Icon>
-                </div>
+      <Garden>
+        {(cloudButton) => (
+          <>
+            {!saved.length ? (
+              <div className="empty">
+                <Drawing i={0} />
+                <h2>{en.yourVaseIsWaiting}</h2>
+                <Link className="btn" to="/create">
+                  <Flower2 />
+                  {en.createABouquet}
+                </Link>
               </div>
-            </article>
-          ))}
-        </div>
-      )}
+            ) : (
+              <div className="tiles">
+                {saved.map(({ d: b, date }) => (
+                  <article key={b.id} className="tile">
+                    <Bouquet d={b} />
+                    <div>
+                      <h3>{b.name}</h3>
+                      <p>
+                        {new Date(date).toLocaleDateString('en', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
+                        })}
+                      </p>
+                      <div className="saved-actions">
+                        <button
+                          className="btn outline"
+                          onClick={() => {
+                            if (
+                              d !== b &&
+                              (d.items.length || d.p.msg) &&
+                              !confirm(en.openThisSavedDesignInPlace)
+                            )
+                              return
+                            start(b)
+                            navigate('/create')
+                          }}
+                        >
+                          {en.edit}
+                        </button>
+                        <Icon
+                          label={en.rename}
+                          onClick={() => {
+                            choose(b)
+                            rename(b.name)
+                            show(en.rename)
+                          }}
+                        >
+                          <Pencil />
+                        </Icon>
+                        <Icon
+                          label={en.duplicate}
+                          onClick={() =>
+                            write([
+                              {
+                                date: Date.now(),
+                                d: { ...b, id: uid(), name: b.name.slice(0, 54) + en.copy },
+                              },
+                              ...saved,
+                            ])
+                          }
+                        >
+                          <Copy />
+                        </Icon>
+                        <Icon
+                          label={en.share}
+                          onClick={() => {
+                            choose(b)
+                            show(en.share)
+                          }}
+                        >
+                          <Share2 />
+                        </Icon>
+                        <Icon
+                          label={en.delete}
+                          onClick={() => {
+                            if (confirm(en.deleteThisSavedBouquet)) removeSaved(b.id)
+                          }}
+                        >
+                          <Trash2 />
+                        </Icon>
+                      </div>
+                      {cloudButton(b)}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </Garden>
       {modal && (
         <Modal title={modal} close={() => show('')}>
           {modal === en.rename ? (
