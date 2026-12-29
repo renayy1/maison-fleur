@@ -72,6 +72,7 @@ Open the local address printed by Vite. Press Ctrl+C to stop the server.
 | --- | --- |
 | `npm test` | Check legacy gifts, camera validation, catalog and template round trips, stem spacing, and PostgreSQL access policies. |
 | `npm run test:browser` | Exercise guest import, an isolated sign-in callback, two-device cloud saves, and short-link revocation in Chrome. |
+| `npm run check:auth` | Check the configured Supabase project and Google redirect without signing in. Requires the two public environment values. |
 | `npm run build` | Type-check the project and build the static site in `dist/`. |
 | `npm run preview` | Serve the production build locally after building. |
 | `npm run offline` | Bundle the app, fonts, and artwork into a standalone `offline/index.html`. |

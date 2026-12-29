@@ -28,6 +28,8 @@ The library refreshes on collection changes, window focus, reconnect and once pe
 
 ## Verification
 
+Run `npm run check:auth` with the two public production settings before releasing account features. This checks the provider flag and the first OAuth redirect. It stops before Google’s account chooser and never sends a password, creates a user, or opens a session. A successful result still requires a real sign-in to verify consent, the client secret and the return to My Bouquets. If Google is disabled, reopen the project’s Google provider settings, save both OAuth fields and check again. Do not commit OAuth credentials.
+
 - `npm test` runs legacy design fixtures and the real migration in an isolated PostgreSQL engine. It checks access as two users and a guest, including exact-code lookup, revocation and stale writes.
 - `npm run test:browser` uses installed Chrome or the browser specified by `CHROME_PATH`. It runs with a test-only authentication callback and HTTP adapter backed by local PostgreSQL. It does not exercise Google's live consent screen.
 - Before a release with sign-in, verify the actual Google flow on an allowed origin. Sign in from two devices, save a bouquet with a note, open it on the second device, create a short link and open it in a signed-out window. Revoke the link and reload it. Repeat creation with Google unavailable to confirm guest mode still works.
