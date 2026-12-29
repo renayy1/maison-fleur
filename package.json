@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "description": "Create a 3D bouquet from 44 kinds of flowers, wrap it, and send it with a personal postcard in a wax-sealed envelope. Built with React, TypeScript, and Three.js.",
-  "homepage": "https://maisonfleur.ijin-compe-6171.chatgpt.site/",
+  "homepage": "https://maisonfleur3d.vercel.app/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/renayy1/maison-fleur.git"
@@ -14,7 +14,9 @@
     "offline": "vite build --mode offline --outDir offline",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node test/designs.mjs"
+    "test": "node test/designs.mjs && node test/cloud.mjs",
+    "test:browser": "node test/browser.mjs",
+    "check:auth": "node test/check-auth.mjs"
   },
   "dependencies": {
     "@fontsource/caveat": "^5.2.0",
@@ -25,6 +27,7 @@
     "@fontsource/pinyon-script": "^5.2.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@supabase/supabase-js": "2.121.0",
     "@types/three": "^0.180.0",
     "fflate": "^0.8.2",
     "lucide-react": "^0.541.0",
@@ -36,10 +39,12 @@
     "zustand": "^5.0.8"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@tailwindcss/vite": "^4.1.12",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.1",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "^4.1.12",
     "typescript": "~5.9.2",
     "vite": "^7.1.2",

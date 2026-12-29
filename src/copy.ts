@@ -82,7 +82,7 @@ export const guide = [
   ],
   [
     'Who can read my card?',
-    'Anyone with the link can open it. We don’t upload your design. Photos stay on your device and appear only in image downloads and local previews.',
+    'Anyone with the link can open it. A regular gift link contains the design. Saving to the cloud or making a short link uploads a copy including your message. Photos stay on your device.',
   ],
   [
     'Can I use my keyboard?',

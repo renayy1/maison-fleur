@@ -1,0 +1,100 @@
+.garden-bar,
+.garden-tools,
+.garden-tabs,
+.garden-text {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.garden-bar {
+  justify-content: space-between;
+  gap: 8px 24px;
+  border-block: 1px solid var(--border);
+  padding: 12px 0;
+  margin-bottom: 28px;
+}
+.garden-bar > p,
+.garden-caption {
+  color: #795257;
+}
+.garden-text,
+.garden-tabs button {
+  min-height: 42px;
+  color: var(--red);
+  gap: 7px;
+  justify-content: center;
+}
+.garden-text svg {
+  width: 18px;
+  height: 18px;
+}
+.garden-text:hover,
+.garden-tabs button:hover,
+.gift-register a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.garden-tabs,
+.garden-tools {
+  gap: 3px 20px;
+}
+.garden-tabs button {
+  border-bottom: 2px solid transparent;
+}
+.garden-tabs button[aria-pressed='true'] {
+  border-color: var(--red);
+}
+.garden-caption {
+  margin: -12px auto 24px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.garden-caption[role='alert'] {
+  color: var(--red);
+}
+.tile .garden-upload {
+  border-top: 1px dashed var(--border);
+  width: 100%;
+  padding-top: 7px;
+  margin: 16px 0 -7px;
+}
+.gift-register .garden-bar {
+  border-top: 0;
+  margin: 0;
+}
+.gift-register .garden-bar > div {
+  flex: 1 1 225px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.import-preview {
+  width: min(200px, 80%);
+}
+.import-preview svg {
+  width: 100%;
+}
+.short-gift {
+  width: 100%;
+  margin-top: 12px;
+}
+.short-gift input {
+  width: 100%;
+}
+@media (max-width: 740px) {
+  .garden-bar,
+  .garden-tabs,
+  .garden-tools {
+    justify-content: center;
+    text-align: center;
+  }
+  .garden-tools,
+  .garden-tabs {
+    gap: 4px 14px;
+    font-size: 16px;
+  }
+  .garden-tools .btn {
+    padding: 8px 14px;
+    font-size: 16px;
+    min-height: 42px;
+  }
+}
