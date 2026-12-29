@@ -1,22 +1,22 @@
 # Maison Fleur
 
-[maisonfleur.ijin-compe-6171.chatgpt.site](https://maisonfleur.ijin-compe-6171.chatgpt.site/) · [Create a bouquet](https://maisonfleur.ijin-compe-6171.chatgpt.site/#/create) · [Browse templates](https://maisonfleur.ijin-compe-6171.chatgpt.site/#/templates) · [Explore Asset Studio](https://maisonfleur.ijin-compe-6171.chatgpt.site/#/studio)
+[maisonfleur3d.vercel.app](https://maisonfleur3d.vercel.app/) · [Create a bouquet](https://maisonfleur3d.vercel.app/#/create) · [Browse templates](https://maisonfleur3d.vercel.app/#/templates) · [Explore Asset Studio](https://maisonfleur3d.vercel.app/#/studio)
 
 Maison Fleur is a 3D flower studio for making a gift someone can open in their browser. Arrange the stems, tie a ribbon, write a postcard, and seal the envelope. Send a single link. When the recipient taps the wax seal, the bouquet blooms and the postcard opens.
 
-[![Blush Romance in the Maison Fleur editor with a pink bouquet, paper wrap, satin bow and gift tag](docs/bouquet-editor.png)](https://maisonfleur.ijin-compe-6171.chatgpt.site/#/templates)
+[![Blush Romance in the Maison Fleur editor with a pink bouquet, paper wrap, satin bow and gift tag](docs/bouquet-editor.png)](https://maisonfleur3d.vercel.app/#/templates)
 
-*Blush Romance, one of 12 starting arrangements. Open it in [Templates](https://maisonfleur.ijin-compe-6171.chatgpt.site/#/templates) to change the flowers, paper, or ribbon.*
+*Blush Romance, one of 12 starting arrangements. Open it in [Templates](https://maisonfleur3d.vercel.app/#/templates) to change the flowers, paper, or ribbon.*
 
 ## Make a gift
 
-1. **Flowers** — Choose from 44 kinds of flowers, seven types of greenery, and decorative accents. Arrange up to 40 stems. Use the [flower guide](https://maisonfleur.ijin-compe-6171.chatgpt.site/#/flowers) to choose blooms by meaning.
+1. **Flowers** — Choose from 44 kinds of flowers, seven types of greenery, and decorative accents. Arrange up to 40 stems. Use the [flower guide](https://maisonfleur3d.vercel.app/#/flowers) to choose blooms by meaning.
 2. **Wrap & Ribbon** — Try folded paper, a basket, a hat box, or a vase. Finish with a bow, charm, or gift tag.
 3. **Postcard** — Write a note, draw on the card, or add stickers. You can decorate both sides.
 4. **Envelope** — Choose the paper, lining, flap, and wax seal. Preview how the gift opens.
 5. **Send** — Choose a viewing angle and lighting, then select **Copy link** or download the design.
 
-For a closer look, open the [hydrangea in Asset Studio](https://maisonfleur.ijin-compe-6171.chatgpt.site/#/studio?asset=9). Switch between Mophead, Lacecap, Panicle, and Oakleaf, choose a two-tone or gradient blend, and drag the bloom slider. **Add to bouquet** carries your colors and the nearest bloom stage into the editor. The studio has 97 entries, from individual flowers to ribbons and stationery.
+For a closer look, open the [hydrangea in Asset Studio](https://maisonfleur3d.vercel.app/#/studio?asset=9). Switch between Mophead, Lacecap, Panicle, and Oakleaf, choose a two-tone or gradient blend, and drag the bloom slider. **Add to bouquet** carries your colors and the nearest bloom stage into the editor. The studio has 97 entries, from individual flowers to ribbons and stationery.
 
 ## Work in 3D
 
@@ -43,7 +43,7 @@ WebGL 2 enables the 3D editor. Browsers without it use an illustrated SVG editor
 | Story PNG | A 1080 × 1920 portrait with the bouquet and the front of the postcard. |
 | GLB | A static 3D model of the bouquet and its packaging at the selected bloom stages. Use a viewer that supports `EXT_mesh_gpu_instancing` and per-instance colors. |
 
-**Anyone with a gift link can read the note.** The link contains a compressed copy of the design. Later edits to the draft leave previously sent gifts unchanged. Create shareable links on the [public site](https://maisonfleur.ijin-compe-6171.chatgpt.site/) so they open on other devices.
+**Anyone with a gift link can read the note.** The link contains a compressed copy of the design. Later edits to the draft leave previously sent gifts unchanged. Create shareable links on the [public site](https://maisonfleur3d.vercel.app/) so they open on other devices.
 
 **Photos stay on the device.** They appear in local previews and downloaded card images. Gift links and QR codes omit them. To share a photo, send the exported image. Drafts, favorites, recent colors, and saved bouquets live in the current browser’s local storage. Clearing site data removes those copies.
 
