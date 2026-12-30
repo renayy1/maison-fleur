@@ -1,63 +1,91 @@
-# Maison Fleur
+<h1 align="center">Maison Fleur</h1>
 
-[maisonfleur3d.vercel.app](https://maisonfleur3d.vercel.app/) · [Create a bouquet](https://maisonfleur3d.vercel.app/#/create) · [Browse templates](https://maisonfleur3d.vercel.app/#/templates) · [Explore Asset Studio](https://maisonfleur3d.vercel.app/#/studio)
+<p align="center">
+  Arrange a bouquet in 3D, write a postcard, and send a gift that blooms when opened.
+</p>
 
-Maison Fleur is a 3D flower studio for making a gift someone can open in their browser. Arrange the stems, tie a ribbon, write a postcard, and seal the envelope. Send a single link. When the recipient taps the wax seal, the bouquet blooms and the postcard opens.
+<p align="center">
+  <strong><a href="https://maisonfleur3d.vercel.app/#/create">Create a bouquet</a></strong> &nbsp;·&nbsp;
+  <a href="https://maisonfleur3d.vercel.app/#/templates">Templates</a> &nbsp;·&nbsp;
+  <a href="#run-locally">Run locally</a>
+</p>
 
-[![Blush Romance in the Maison Fleur editor with a pink bouquet, paper wrap, satin bow and gift tag](docs/bouquet-editor.png)](https://maisonfleur3d.vercel.app/#/templates)
+[<img src="docs/envelope.jpg" width="32%" alt="A cream envelope addressed to June, closed with a red wax seal">][sample] [<img src="docs/wildflowers.jpg" width="32%" alt="Wildflower Picnic, a woven basket of pink, orange and blue flowers tied with a red bow">][sample] [<img src="docs/postcard.jpg" width="32%" alt="Iris writes to June about the meadow by the station on a floral postcard">][sample]
 
-*Blush Romance, one of 12 starting arrangements. Open it in [Templates](https://maisonfleur3d.vercel.app/#/templates) to change the flowers, paper, or ribbon.*
+**[Open a sample gift][sample]** · Tap the wax seal to open *Wildflower Picnic*. Turn the bouquet, flip the postcard, or choose **Send one back** to make your own.
 
-## Make a gift
+[Maison Fleur](https://maisonfleur3d.vercel.app/) runs in your browser. **No account is required** to make, save, download, send, or open a bouquet. Google sign-in adds private cloud copies and short links you can revoke.
 
-1. **Flowers** — Choose from 44 kinds of flowers, seven types of greenery, and decorative accents. Arrange up to 40 stems. Use the [flower guide](https://maisonfleur3d.vercel.app/#/flowers) to choose blooms by meaning.
-2. **Wrap & Ribbon** — Try folded paper, a basket, a hat box, or a vase. Finish with a bow, charm, or gift tag.
-3. **Postcard** — Write a note, draw on the card, or add stickers. You can decorate both sides.
-4. **Envelope** — Choose the paper, lining, flap, and wax seal. Preview how the gift opens.
-5. **Send** — Choose a viewing angle and lighting, then select **Copy link** or download the design.
+## Make a bouquet
 
-For a closer look, open the [hydrangea in Asset Studio](https://maisonfleur3d.vercel.app/#/studio?asset=9). Switch between Mophead, Lacecap, Panicle, and Oakleaf, choose a two-tone or gradient blend, and drag the bloom slider. **Add to bouquet** carries your colors and the nearest bloom stage into the editor. The studio has 97 entries, from individual flowers to ribbons and stationery.
+Start from scratch or customize one of [12 templates](https://maisonfleur3d.vercel.app/#/templates). In *Blush Romance* below, try swapping the paper wrap for a glass vase.
 
-## Work in 3D
+[![Blush Romance in the 3D editor, with blush roses, blush wrapping paper and a burgundy bow beside the wrap controls](docs/bouquet-editor.png)](https://maisonfleur3d.vercel.app/#/templates)
 
-| To | Mouse or keyboard | Touch |
+1. **Flowers** — Arrange up to 40 stems from 44 kinds of flowers, seven kinds of greenery, and decorative accents. Search [Flower Language](https://maisonfleur3d.vercel.app/#/flowers) for a meaning like *gratitude* to find a hydrangea.
+2. **Wrap & Ribbon** — Fold paper around the stems or choose a basket, hat box, or vase. Finish with a bow, charm, or tag.
+3. **Postcard** — Write a message, choose the lettering and paper, then draw or add stickers on either side.
+4. **Envelope** — Choose a lining and flap. Stamp the wax with a bow, rose, heart, or initial.
+5. **Send** — Set the camera angle and lighting. Select **Play unwrapping** to preview the gift, then **Copy link** or **Share**.
+
+<details>
+<summary><strong>Editor controls and keyboard shortcuts</strong></summary>
+
+| Action | Mouse or keyboard | Touch |
 | --- | --- | --- |
-| Turn the bouquet | Drag the background | Drag the background |
+| Turn the arrangement | Drag the background | Drag the background |
 | Zoom | Scroll over the scene | Pinch the background |
-| Move a stem | Select and drag the flower, or use the arrow keys | Drag the flower |
-| Resize or turn a flower | Drag the scale handle or the X, Y, and Z handles | Pinch or twist the flower, or drag a handle |
+| Move a stem | Drag it or press the arrow keys | Drag the flower |
+| Resize or rotate | Drag the scale or axis handles | Pinch or twist the flower |
 | Open the item menu | Right-click a flower | Press and hold a flower |
 | Reset the camera | Click **Reset view** | Double-tap empty space |
 
-Use **Layers** to select a hidden stem and adjust its depth. The view controls include front, side, top, three-quarter, and auto-spin. Compare Morning, Golden hour, Candlelight, and Moonlit before exporting. Use Ctrl or Command with Z to undo, Shift + Z to redo, and D to duplicate a selected stem.
+Use **Layers** to select a hidden stem and adjust its depth. Check the front, side, top, or three-quarter view, or turn on **Auto-spin** to inspect the arrangement from every angle.
 
-WebGL 2 enables the 3D editor. Browsers without it use an illustrated SVG editor with the postcard and PNG workflow. Older 2D gifts and saved bouquets open with their original layout and automatically assigned depth.
+Hold <kbd>Ctrl</kbd> or <kbd>⌘</kbd> and press <kbd>Z</kbd> to undo, <kbd>Shift</kbd> + <kbd>Z</kbd> to redo, or <kbd>D</kbd> to duplicate a selection. Hold <kbd>Shift</kbd> while using the arrow keys to move in larger steps.
 
-## Sharing and downloads
+The 3D editor uses WebGL 2. Browsers without it get an illustrated SVG editor with postcards and PNG downloads. Older 2D gifts keep their original layout and gain depth automatically.
+
+</details>
+
+## Explore Asset Studio
+
+[Asset Studio](https://maisonfleur3d.vercel.app/#/studio) has 97 models, from individual blooms to wax seals. Rotate a model and compare **Morning**, **Golden hour**, **Candlelight**, and **Moonlit** before placing it in the arrangement.
+
+[![A blue and lilac Mophead hydrangea in Asset Studio with controls for variety, petal colors, bloom and lighting](docs/hydrangea.png)](https://maisonfleur3d.vercel.app/#/studio?asset=9)
+
+**[Try the hydrangea](https://maisonfleur3d.vercel.app/#/studio?asset=9)** · Compare Mophead, Lacecap, Panicle, and Oakleaf. Choose a two-tone or gradient blend and move the bloom slider. **Add to bouquet** keeps your colors and picks the nearest stage, from bud to full bloom.
+
+## Save and share
+
+| Goal | How it works |
+| --- | --- |
+| Keep a local copy | The editor saves your draft automatically. Choose **Save** to keep a named arrangement in [My Bouquets](https://maisonfleur3d.vercel.app/#/saved). |
+| Send a regular link | **Copy link** embeds a snapshot of the design and note. Later edits won’t change the gift. Use the [public site](https://maisonfleur3d.vercel.app/) to create links for other devices. |
+| Import a gift | In **My Bouquets**, choose **Import a gift**, paste the link, and preview it. Saving the editable copy leaves your current draft intact. |
+| Work across devices | Sign in with Google and choose **Save to cloud** on a local bouquet. On another device, open **In the cloud** and select **Edit on this device**. Save locally, then choose **Update cloud copy** to sync changes. |
+| Revoke a short link | While signed in, select **Create short link** in Send or Share. Go to **My Bouquets → Gift links** to revoke it. This stops new visits through that link. Regular links and downloaded copies still work. |
+
+**Anyone with a gift link can read the note.** Signing in alone uploads no bouquets. Photos stay on your device and appear in local previews and image exports. Links, QR codes, and cloud copies omit them.
+
+Signing out leaves local copies in the browser. Clearing site data removes local drafts, saved bouquets, favorites, and recent colors.
+
+<details>
+<summary><strong>QR codes, image sizes, and 3D downloads</strong></summary>
 
 | Format | What you get |
 | --- | --- |
-| Gift link | An interactive snapshot of the arrangement, lighting, camera, envelope, and note. Short links also offer a QR code. |
-| Bouquet PNG | A 960 × 1200 image from the current 3D view. Transparent export removes the background and floor shadow. |
-| Postcard PNG | A separate image for each side of the card. |
-| Story PNG | A 1080 × 1920 portrait with the bouquet and the front of the postcard. |
-| GLB | A static 3D model of the bouquet and its packaging at the selected bloom stages. Use a viewer that supports `EXT_mesh_gpu_instancing` and per-instance colors. |
+| QR code | **Show QR code** appears for links shorter than 1,900 characters. Scan to open the interactive gift. |
+| Bouquet PNG | A 960 × 1200 image of the current 3D view. Transparent export removes the background and floor shadow. |
+| Postcard PNG | The front of the card and a separate download for a decorated back. |
+| Story PNG | A 1080 × 1920 portrait combining the bouquet and postcard front. Useful when a messaging app cuts off a long link. |
+| GLB | A static 3D model of the flowers and packaging at the chosen bloom stages. Use a viewer with `EXT_mesh_gpu_instancing` and per-instance color support. |
 
-**Anyone with a gift link can read the note.** Regular links contain a compressed copy of the design. Later edits to the draft leave previously sent gifts unchanged. Create shareable links on the [public site](https://maisonfleur3d.vercel.app/) so they open on other devices.
-
-**Photos stay on the device.** They appear in local previews and downloaded card images. Gift links, QR codes, and cloud copies omit them. To share a photo, send the exported image. Drafts, favorites, recent colors, and local bouquets live in the current browser’s storage. Clearing site data removes those copies.
-
-## My Bouquets and optional sync
-
-- **Keep going as a guest.** Create, save locally, export, and send a regular link without an account. To move a bouquet to another browser, choose **My Bouquets → Import a gift**, paste a link, preview it, and save an editable copy. The current draft stays intact.
-- **Save across devices.** When Google sign-in is configured, sign in under **My Bouquets**. Select **Save to cloud** for each local bouquet you want on other devices. Signing in alone uploads nothing. Choose **In the cloud** on the other device to edit a local draft. Save it locally and select **Update cloud copy** to publish your edits to your private collection.
-- **Make a revocable link.** While signed in, choose **Create short link** in Send or Share. Copy the new address or share its QR code. Manage these links in **My Bouquets → Gift links**. Revoking a short link stops future visits through that address. Previously downloaded copies and regular gift links remain usable.
-
-Signing out removes the cloud collection from view. Local copies, including drafts opened from the cloud, remain in that browser. See the [connection guide](docs/CONNECTIVITY.md) for setup and access rules.
+</details>
 
 ## Run locally
 
-Use Node.js 22.12 or later in the 22.x line, or Node.js 24, with npm. Guest mode runs without a database or API keys.
+Use **Node.js 24** or **Node.js 22** (22.12 or later) with npm. Guest mode needs no database or API keys.
 
 ```sh
 git clone https://github.com/renayy1/maison-fleur.git
@@ -66,39 +94,49 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite. Press Ctrl+C to stop the server.
+Open the local URL printed by Vite. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop the server.
+
+For Google sign-in, cloud copies, and short links, follow the [Supabase setup guide](docs/CONNECTIVITY.md). The [environment template](.env.example) lists the two public settings. Keep private keys and OAuth secrets out of the browser bundle.
+
+<details>
+<summary><strong>Tests, builds, and deployment</strong></summary>
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Check legacy gifts, camera validation, catalog and template round trips, stem spacing, and PostgreSQL access policies. |
-| `npm run test:browser` | Exercise guest import, an isolated sign-in callback, two-device cloud saves, and short-link revocation in Chrome. |
-| `npm run check:auth` | Check the configured Supabase project and Google redirect without signing in. Requires the two public environment values. |
-| `npm run build` | Type-check the project and build the static site in `dist/`. |
-| `npm run preview` | Serve the production build locally after building. |
-| `npm run offline` | Bundle the app, fonts, and artwork into a standalone `offline/index.html`. |
+| `npm test` | Check legacy gifts, cameras, templates, catalog round trips, stem spacing, and PostgreSQL access policies. |
+| `npm run test:browser` | Exercise guest import, a simulated sign-in callback, two-device saves, and revocation in Chrome. |
+| `npm run check:auth` | Check the configured provider and Google redirect. This requires both public settings and stops before account selection. |
+| `npm run build` | Type-check and build the site into `dist/`. |
+| `npm run preview` | Serve the production build locally. |
+| `npm run offline` | Bundle scripts, fonts, and artwork into a standalone `offline/index.html` for guest use. |
 
-### Deploy
+The connected Vercel project builds previews from branch pushes and deploys `main` to production. For another static HTTPS host, run `npm ci` and `npm run build`, then publish all of `dist/`, including `assets/`. Hash routes need no server rewrites. Keep the public address stable so existing gift links continue to open.
 
-Run `npm ci` and `npm run build`, then publish the entire `dist/` directory, including `assets/`, to a static HTTPS host. Hash-based routes work without server rewrites. Keep the public address stable so existing gift links continue to open.
+</details>
 
-## How it works
+<details>
+<summary><strong>Architecture and source files</strong></summary>
 
-React, TypeScript, React Router, and Zustand handle the editor, navigation, and design history. Three.js, React Three Fiber, and drei render the 3D scene. The hosted build loads the renderer on demand and loads the GLB exporter when requested.
+React, TypeScript, React Router, and Zustand manage the interface, routing, and edit history. Three.js, React Three Fiber, and drei render the 3D scene. The hosted app loads the renderer and GLB exporter on demand.
 
-| Source | Responsibility |
+| Area | Source |
 | --- | --- |
-| [`src/flowers3.ts`](src/flowers3.ts), [`src/silk.ts`](src/silk.ts) | Curved petals, florets, stems, leaves, canvas textures, and shared geometry |
-| [`src/trims.ts`](src/trims.ts), [`src/packing.ts`](src/packing.ts) | Greenery, ribbons, charms, folded paper, containers, and stationery |
-| [`src/world.ts`](src/world.ts), [`src/Stage.tsx`](src/Stage.tsx) | Lighting, animation, camera controls, gestures, and 3D exports |
-| [`src/Builder.tsx`](src/Builder.tsx), [`src/Studio.tsx`](src/Studio.tsx) | The five-step editor and individual asset previews |
-| [`src/model.ts`](src/model.ts), [`src/depth.ts`](src/depth.ts) | Saved designs, share links, stem placement, and 2D migration |
-| [`src/Stationery.tsx`](src/Stationery.tsx), [`src/Gift.tsx`](src/Gift.tsx) | Postcards, gift opening, sharing, and image downloads |
+| Petal geometry, stems, leaves, and textures | [flowers3.ts](src/flowers3.ts) · [silk.ts](src/silk.ts) |
+| Greenery, ribbon, paper, and containers | [trims.ts](src/trims.ts) · [packing.ts](src/packing.ts) |
+| Camera, lighting, gestures, and 3D exports | [world.ts](src/world.ts) · [Stage.tsx](src/Stage.tsx) |
+| Bouquet editor and asset previews | [Builder.tsx](src/Builder.tsx) · [Studio.tsx](src/Studio.tsx) |
+| Share format, stem placement, and 2D migration | [model.ts](src/model.ts) · [depth.ts](src/depth.ts) |
+| Postcards, gift opening, and image exports | [Stationery.tsx](src/Stationery.tsx) · [Gift.tsx](src/Gift.tsx) |
+| Optional accounts, cloud copies, and revocation | [Garden.tsx](src/Garden.tsx) · [cloud.ts](src/cloud.ts) · [SQL migrations](supabase/migrations) |
 
-The catalog in [`src/copy.ts`](src/copy.ts) uses stable numeric indexes in gift links. Append new entries to preserve existing links. Run the [regression tests](test/designs.mjs) after changing the catalog or saved design format.
+Gift links use stable numeric indexes from [the catalog](src/copy.ts). Append new entries to preserve existing links. Run the [design regression tests](test/designs.mjs) after changing the catalog or saved format.
 
-## Contributors
+</details>
 
-- [@renayy1](https://github.com/renayy1) — Project creator and creative direction.
-- OpenAI Codex — AI assistance with the 3D models, editor, testing, and documentation.
+## Credits
 
-[3D release notes](CHANGES.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
+Project and creative direction by [@renayy1](https://github.com/renayy1). OpenAI Codex assisted with the 3D models, editor, testing, and documentation.
+
+[User guide](https://maisonfleur3d.vercel.app/#/guide) · [3D release notes](CHANGES.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt)
+
+[sample]: https://maisonfleur3d.vercel.app/#/gift/eNpllD9v2zAQxb8Kwa50YP6V5LlLig4dCnQwMtA2FQuwrcBS4iZGvnvvHSnZRRZJJMUf37073lW-yZVR8q1LF7m6yvghV0sl00GuGiU_-v4oV3pJM4fueT_S2qeSp3hMciX_dIdde-gv6Sx-ddtTt5VKbp5p4Vvbtk1radiN6TjI1XrtnFobpZfuSa2t0sHQ2ylrMPZKm5reRqsFTxijFlbjw04fTvnK2ifsqkCy3maSaQopgyyGAHkmAlRlkAmZYyunmVOzoroo0j5zaDGDAASowkEMYjQp0jzjaK9vQNIBJFMvM2mZFWmcRyDNEQHE--9A_HKqdgQEpmFBDsJJrgaOBFmMYRHGWityd9vEmGTGukmVKT5pWwfg2CZjED2JYjuI5iefoCrT2naXqkJb6IBjWCUbgARkrtM5WqvZf04UgZvsmylcfmeuD842hcvugmr4A_umbFSA0i-AVogBqcqxuwyleAqzdvGmtZoynPNhlWXp5IC2npV6tsBnC0zISoud_HMxIG5cKNCGowa0hM_ZQ12Qk5Or2U1CNjgZxVegS4wnVzfJT9FzIKCWWlxM4bua6m_OfeZRIOzSbGp98_Q-8zpMBVWkZslOBeyftNb4CdHjaJJaypLN-Jr_evZ0zj4njKCe7uxd-rFOR_LyrJQP-Zp9onHgqCq-hbf8Vw3lfL5DudjJAD6e7jz88CXTFHGuHsJwViiqUpsh0OWbKZqvDijlCmmcTuoKJrCGG2UxFU6oAmXjSUnuhMM-vlCb80q-RGp8FFX_OqYz9ze9ayLa3RajnfWVqyQ1xhfsG3ua_J7iWfx4PSVFf7VndFH5s39LSjyeu4HmjgM65e99EscUd_1FbN7FSKNhjGPXn0Q3iO4kNgdqwCI-x-70IB7FpRv24r1_FdRzk9jjMfZiSEl04wMEkN6r3PaH_n-Zl_j3XujnP1bpfQA
